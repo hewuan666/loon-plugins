@@ -17,7 +17,6 @@ response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail\?/ then re
 
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/replyList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.entityTemplate//\"\")!=\"sponsorCard\" and (.title//\"\")!=\"精选配件\") else true end)) else . end")
 
 
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then (.entityTemplate//\"\")!=\"sponsorCard\" else true end)) else . end")
