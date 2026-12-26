@@ -1,0 +1,18 @@
+#!name=12306去广告（优化版）
+#!desc=过滤开屏广告；优化：不再 MitM 12306 主接口、不再挂远程脚本，避免查票购票请求被拖慢
+#!openUrl=https://apps.apple.com/app/id564818797
+#!author=RuCu6, 可莉, Muse优化
+#!tag=去广告
+#!loon_version=3.5.1(998)
+#!homepage=https://github.com/hewuan666/loon-plugins
+#!icon=https://hub.kelee.one/icons/app/12306.png
+
+[Rule]
+DOMAIN-SUFFIX, 12306.cn, DIRECT
+
+[Rewrite]
+# 开屏广告、首页头图广告
+response if ${url} ~= /^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$/i then response.json.delete(["materialsList", "advertParam"])
+
+[MitM]
+hostname=ad.12306.cn
