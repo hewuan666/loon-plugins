@@ -13,15 +13,13 @@ DOMAIN-SUFFIX,coolapk.com,DIRECT
 [Rewrite]
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?[^ ]*type=hotSearch/ then reject_dict(200)
 
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail\?/ then response.json.jq(".data |= if type==\"object\" then (.hotReplyRows |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end | .topReplyRows |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end | .detailSponsorCard=[] | .include_goods=[] | .include_goods_ids=[]) else . end")
+
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/replyList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end")
 
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.entityTemplate//\"\")!=\"sponsorCard\" and (.title//\"\")!=\"精选配件\") else true end)) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/page\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.title//\"\")!=\"酷安热搜\" and (.entityTemplate//\"\")!=\"sponsorCard\") else true end)) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then (.entityTemplate//\"\")!=\"sponsorCard\" else true end)) else . end")
-
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.entityTemplate//\"\")==\"imageScaleCard\" or ((.entityId//0)!=944 and (.entityId//0)!=945 and (.entityId//0)!=6390)) else true end) | if type==\"object\" and (.entityId//0)==20131 and (.entities|type==\"array\") then .entities|=map(select(if type==\"object\" then (.title//\"\")!=\"酷品\" else true end)) else . end) else . end")
 
 [MitM]
 hostname=api.coolapk.com
