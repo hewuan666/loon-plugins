@@ -19,8 +19,8 @@ QDREADER_CHAPTER_CARD_ENABLE = switch,false,tag=章节卡片,desc=开启后查�
 QDREADER_MESSAGE_BOX_ENABLE = switch,false,tag=大咖荐书,desc=开启后处理大咖荐书消息
 
 [Script]
-response if ${url} ~= /^https?:\/\/h5\.if\.qidian\.com\/argus\/api\/v1\/user\/getlogininfo/i then script("https://raw.githubusercontent.com/Yuheng0101/X/main/Tasks/QDReader/qdreader.js", {${QDREADER_DEBUG}}) with enable=${CAPTURE_ENABLE}, tag="起点读书获取Cookie", requires_body=true
-cron ${CRONEXP} then script("https://raw.githubusercontent.com/Yuheng0101/X/main/Tasks/QDReader/qdreader.js", {${QDREADER_DEBUG}, ${QDREADER_ADV_JOB_ENABLE}, ${QDREADER_EXTRA_ADV_JOB_ENABLE}, ${QDREADER_LOTTERY_ENABLE}, ${QDREADER_WEEKLY_EXCHANGE_ENABLE}, ${QDREADER_CHAPTER_CARD_ENABLE}, ${QDREADER_MESSAGE_BOX_ENABLE}}) with timeout=${TIMEOUT}, tag="起点读书自动签到"
+response if ${url} ~= /^https?:\/\/h5\.if\.qidian\.com\/argus\/api\/v1\/user\/getlogininfo/i then script("https://cdn.jsdelivr.net/gh/hewuan666/loon-plugins@main/qdreader.js", {${QDREADER_DEBUG}}) with enable=${CAPTURE_ENABLE}, tag="起点读书获取Cookie", requires_body=true
+cron ${CRONEXP} then script("https://cdn.jsdelivr.net/gh/hewuan666/loon-plugins@main/qdreader.js", {${QDREADER_DEBUG}, ${QDREADER_ADV_JOB_ENABLE}, ${QDREADER_EXTRA_ADV_JOB_ENABLE}, ${QDREADER_LOTTERY_ENABLE}, ${QDREADER_WEEKLY_EXCHANGE_ENABLE}, ${QDREADER_CHAPTER_CARD_ENABLE}, ${QDREADER_MESSAGE_BOX_ENABLE}}) with timeout=${TIMEOUT}, tag="起点读书自动签到"
 
 [Mitm]
 hostname = h5.if.qidian.com
