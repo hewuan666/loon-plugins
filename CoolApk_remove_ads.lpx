@@ -19,11 +19,11 @@ response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/replyList/ then r
 
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(.entityTemplate!=\"sponsorCard\" and .title!=\"精选配件\")) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/page\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(.title? != \"酷安热搜\" and .entityTemplate? != \"imageScaleCard\" and .entityTemplate? != \"sponsorCard\")) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/page\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(.title? != \"酷安热搜\" and .entityTemplate? != \"sponsorCard\")) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/ then response.json.jq(".data |= if type==\"array\" then map(select(.entityTemplate!=\"sponsorCard\" and (.entityId|IN(8639,29349,33006,32557)|not) and (((.title//\"\") as $t | ($t|contains(\"值得买\") or contains(\"红包\")))|not))) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/ then response.json.jq(".data |= if type==\"array\" then map(select(.entityTemplate==\"imageScaleCard\" or (.entityTemplate!=\"sponsorCard\" and (.entityId|IN(8639,29349,33006,32557)|not) and (((.title//\"\") as $t | ($t|contains(\"值得买\") or contains(\"红包\")))|not)))) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init/ then response.json.jq(".data |= if type==\"array\" then map(select(.entityId|IN(944,945,6390)|not) | if .entityId==20131 and (.entities|type==\"array\") then .entities|=map(select(.title!=\"酷品\")) else . end) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init/ then response.json.jq(".data |= if type==\"array\" then map(select(.entityTemplate==\"imageScaleCard\" or (.entityId|IN(944,945,6390)|not)) | if .entityId==20131 and (.entities|type==\"array\") then .entities|=map(select(.title!=\"酷品\")) else . end) else . end")
 
 [MitM]
 hostname=api.coolapk.com
