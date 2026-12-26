@@ -12,6 +12,8 @@
 
 [Rule]
 DOMAIN-SUFFIX, amap.com, DIRECT
+DOMAIN-SUFFIX, autonavi.com, DIRECT
+DOMAIN-SUFFIX, alicdn.com, DIRECT
 
 [Rewrite]
 # 开屏广告
