@@ -1,0 +1,38 @@
+#!name=什么值得买去广告（优化版）
+#!desc=移除开屏、信息流、横幅广告；优化：首页过滤改为内嵌（不再每次远程下载 jq 文件），合并重复处理，减少 MitM 域名，避免主页/详情加载卡顿
+#!openUrl=https://apps.apple.com/app/id518213356
+#!author=可莉, Muse优化
+#!tag=去广告
+#!loon_version=3.5.1(998)
+#!homepage=https://github.com/hewuan666/loon-plugins
+#!icon=https://hub.kelee.one/icons/app/smzdm.png
+
+[Rule]
+DOMAIN, adx-api.zdmimg.com, REJECT
+DOMAIN-SUFFIX, smzdm.com, DIRECT
+DOMAIN-SUFFIX, zdmimg.com, DIRECT
+
+[Rewrite]
+# 开屏广告
+request if ${url} ~= /^https:\/\/app-api\.smzdm\.com\/util\/loading\?/i then reject_dict(200)
+
+# 静默推送/悬浮部件/弹窗广告配置
+response if ${url} ~= /^https:\/\/app-api\.smzdm\.com\/util\/update$/i then response.json.delete(["data.silence_local_push_msg", "data.video_cache_num_configs", "data.haojia_widget", "data.widget", "data.operation_float"])
+
+# 首页 - 信息流广告、横幅（内嵌过滤，不再远程拉取 jq 文件）
+response if ${url} ~= /^https:\/\/homepage-api\.smzdm\.com\/v3\/home\?/i then response.json.jq(".data.component |= map(select(.zz_type == \"circular_banner\" or .zz_type == \"filter\" or .zz_type == \"list\") | if (.zz_content|type)==\"array\" then .zz_content |= map(select(((.ad_campaign_id?|type==\"string\" and length>0) or (.tag?|type==\"string\" and length>0) or (.model_type?==\"ads\") or (.article_channel_type?==\"questionnaire\")) | not)) else . end) | del(.data.theme)")
+
+# 好价 - 列表广告横幅
+response if ${url} ~= /^https:\/\/haojia-api\.smzdm\.com\/home\/list\?/i then response.json.jq(".data.rows |= map(select(.cell_type == \"39001\")) | .data.banner_v2 |= map(select(.cell_type == \"21028\")) | del(.data.header_operation.theme)")
+
+# 搜索结果 - 信息流广告
+response if ${url} ~= /^https:\/\/s-api\.smzdm\.com\/sou\/list_v10\?/i then response.json.jq(".data.rows |= map(select(.model_type != \"ads\"))")
+
+# 我的 - 活动入口、横幅
+response if ${url} ~= /^https:\/\/user-api\.smzdm\.com\/vip$/i then response.json.delete(["data.activity_entrance_info", "data.big_banner", "data.top_banner", "data.banner_switch", "data.yaoqingshaiwu", "data.right_info"])
+
+# 文章 - 文末横幅广告
+response if ${url} ~= /^https:\/\/post\.m\.smzdm\.com\/ajax_app\/ajax_get_footer_list\?/i then response.json.delete(["data.tuiguang_ad", "data.activity_banner"])
+
+[MitM]
+hostname=app-api.smzdm.com, homepage-api.smzdm.com, haojia-api.smzdm.com, user-api.smzdm.com, s-api.smzdm.com, post.m.smzdm.com
