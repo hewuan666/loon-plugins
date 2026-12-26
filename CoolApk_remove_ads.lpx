@@ -1,5 +1,5 @@
 #!name=酷安去广告（优化版）
-#!desc=过滤酷安广告，保留主页顶部轮播图；酷安域名强制直连，jq 过滤做容错处理，避免主页刷新转圈
+#!desc=过滤酷安广告，保留主页顶部轮播图；酷安域名强制直连
 #!openUrl=https://apps.apple.com/app/id1422581869
 #!author=RuCu6, 可莉（原版）；Muse（优化）
 #!tag=去广告
@@ -13,17 +13,17 @@ DOMAIN-SUFFIX,coolapk.com,DIRECT
 [Rewrite]
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?[^ ]*type=hotSearch/ then reject_dict(200)
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail\?/ then response.json.jq(".data |= if type==\"object\" then (.hotReplyRows |= if type==\"array\" then map(select(type!=\"object\" or .id?)) else . end | .topReplyRows |= if type==\"array\" then map(select(type!=\"object\" or .id?)) else . end | .detailSponsorCard=[] | .include_goods=[] | .include_goods_ids=[]) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail\?/ then response.json.jq(".data |= if type==\"object\" then (.hotReplyRows |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end | .topReplyRows |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end | .detailSponsorCard=[] | .include_goods=[] | .include_goods_ids=[]) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/replyList/ then response.json.jq(".data |= if type==\"array\" then map(select(type!=\"object\" or .id?)) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/replyList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(type!=\"object\" or (.entityTemplate?!=\"sponsorCard\" and .title?!=\"精选配件\"))) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.entityTemplate//\"\")!=\"sponsorCard\" and (.title//\"\")!=\"精选配件\") else true end)) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/page\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(type!=\"object\" or (.title?!=\"酷安热搜\" and .entityTemplate?!=\"sponsorCard\"))) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/page\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.title//\"\")!=\"酷安热搜\" and (.entityTemplate//\"\")!=\"sponsorCard\") else true end)) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/ then response.json.jq(".data |= if type==\"array\" then map(select(type!=\"object\" or .entityTemplate?!=\"sponsorCard\")) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then (.entityTemplate//\"\")!=\"sponsorCard\" else true end)) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init/ then response.json.jq(".data |= if type==\"array\" then map(select(type!=\"object\" or .entityTemplate?==\"imageScaleCard\" or ((.entityId?|IN(944,945,6390))|not)) | if type==\"object\" and .entityId?==20131 and (.entities|type==\"array\") then .entities|=map(select(type!=\"object\" or .title?!=\"酷品\")) else . end) else . end")
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.entityTemplate//\"\")==\"imageScaleCard\" or ((.entityId//0)!=944 and (.entityId//0)!=945 and (.entityId//0)!=6390)) else true end) | if type==\"object\" and (.entityId//0)==20131 and (.entities|type==\"array\") then .entities|=map(select(if type==\"object\" then (.title//\"\")!=\"酷品\" else true end)) else . end) else . end")
 
 [MitM]
 hostname=api.coolapk.com
