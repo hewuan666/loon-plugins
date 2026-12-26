@@ -13,9 +13,7 @@ DOMAIN-SUFFIX,coolapk.com,DIRECT
 [Rewrite]
 request if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/search\?[^ ]*type=hotSearch/ then reject_dict(200)
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/detail\?/ then response.json.jq(".data |= if type==\"object\" then (.hotReplyRows |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end | .topReplyRows |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end | .detailSponsorCard=[] | .include_goods=[] | .include_goods_ids=[]) else . end")
 
-response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/feed\/replyList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then .id else true end)) else . end")
 
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/dataList/ then response.json.jq(".data |= if type==\"array\" then map(select(if type==\"object\" then ((.entityTemplate//\"\")!=\"sponsorCard\" and (.title//\"\")!=\"精选配件\") else true end)) else . end")
 
