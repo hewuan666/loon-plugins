@@ -20,6 +20,11 @@ DOMAIN-SUFFIX, tieba.baidu.com, DIRECT
 DOMAIN-SUFFIX, tiebac.baidu.com, DIRECT
 DOMAIN-SUFFIX, bdimg.com, DIRECT
 DOMAIN-SUFFIX, bdstatic.com, DIRECT
+DOMAIN-SUFFIX, baiduimg.com, DIRECT
+DOMAIN-SUFFIX, baidustatic.com, DIRECT
+DOMAIN, imgsa.baidu.com, DIRECT
+DOMAIN, imgsrc.baidu.com, DIRECT
+DOMAIN, hiphotos.baidu.com, DIRECT
 
 [Rewrite]
 # 配置文件
