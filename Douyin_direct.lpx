@@ -1,0 +1,22 @@
+#!name=抖音直连（优化版）
+#!desc=抖音及字节系域名强制直连，避免落入兜底代理导致 IP 属地变成节点所在地
+#!author=Muse
+#!tag=分流
+#!loon_version=3.5.1(983)
+
+[Rule]
+DOMAIN-SUFFIX, douyin.com, DIRECT
+DOMAIN-SUFFIX, douyinpic.com, DIRECT
+DOMAIN-SUFFIX, douyinvod.com, DIRECT
+DOMAIN-SUFFIX, douyincdn.com, DIRECT
+DOMAIN-SUFFIX, amemv.com, DIRECT
+DOMAIN-SUFFIX, snssdk.com, DIRECT
+DOMAIN-SUFFIX, zijieapi.com, DIRECT
+DOMAIN-SUFFIX, byteimg.com, DIRECT
+DOMAIN-SUFFIX, bytedance.com, DIRECT
+DOMAIN-SUFFIX, bytecdn.cn, DIRECT
+DOMAIN-SUFFIX, pstatp.com, DIRECT
+DOMAIN-SUFFIX, toutiaoimg.com, DIRECT
+DOMAIN-SUFFIX, ydycdn.cn, DIRECT
+DOMAIN-SUFFIX, ixigua.com, DIRECT
+DOMAIN-SUFFIX, toutiao.com, DIRECT
