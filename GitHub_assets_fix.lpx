@@ -1,0 +1,10 @@
+#!name=GitHub安装包列表修复（优化版）
+#!desc=修复旧版 Safari/Chrome 打开 GitHub Release 页安装包列表一直转圈的问题，列表直接注入页面
+#!author=Muse
+#!homepage=https://github.com/hewuan666/loon-plugins
+
+[Script]
+http-response ^https:\/\/github\.com\/[^\/]+\/[^\/]+\/releases\/tag\/ script-path=https://cdn.jsdelivr.net/gh/hewuan666/loon-plugins@main/github-assets.js, requires-body=true, timeout=15, tag=GitHub安装包列表修复
+
+[MitM]
+hostname = github.com
