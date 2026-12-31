@@ -4,6 +4,8 @@
 
 一键导入：在 iPhone Safari 打开对应链接即可导入 Loon。
 
+# 插件
+
 ## 起点读书签到
 
 - 插件文件：`qdreader.loon.plugin`，签到脚本：`qdreader.js`（镜像自上游 Yuheng0101/X，插件内已改走 CDN）
@@ -71,10 +73,19 @@
 - 一键导入：https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fhewuan666.github.io%2Floon-plugins%2FGitHub_assets_fix.lpx
 - 说明：修复旧版 iOS Safari 打开 GitHub Release 页面时安装包列表一直转圈的问题。
 
-## 哔哩哔哩直连（规则列表）
+# 规则
 
-- 规则文件：`Bilibili_direct.list`，作为远程规则订阅使用，策略选 DIRECT。
+远程规则订阅，在 Loon「规则 → 远程规则」里添加，策略选 DIRECT。
+
+## 哔哩哔哩直连
+
+- 规则文件：`Bilibili_direct.list`
 - 订阅地址：https://hewuan666.github.io/loon-plugins/Bilibili_direct.list
+
+## 抖音直连（规则列表）
+
+- 规则文件：`Douyin_direct.list`（与上方「抖音直连」插件二选一，规则版不受节点波动影响）
+- 订阅地址：https://hewuan666.github.io/loon-plugins/Douyin_direct.list
 
 ## 注意
 
